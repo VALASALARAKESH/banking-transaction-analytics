@@ -1,0 +1,129 @@
+{
+  "engine": "SQLite (adapted original DDL; not PostgreSQL)",
+  "tables": 11,
+  "columns": 88,
+  "foreign_keys": 18,
+  "analytics_queries_passed": 10,
+  "quality_checks_passed": 10,
+  "negative_tests_passed": 2,
+  "completed_volume_usd": 650,
+  "query_results": [
+    [
+      [
+        "2026-01-01",
+        1,
+        110
+      ],
+      [
+        "2026-01-02",
+        1,
+        240
+      ],
+      [
+        "2026-01-03",
+        1,
+        300
+      ]
+    ],
+    [
+      [
+        "EUR",
+        300
+      ],
+      [
+        "USD",
+        300
+      ]
+    ],
+    [
+      [
+        "COMPLETED",
+        3
+      ],
+      [
+        "FAILED",
+        1
+      ],
+      [
+        "PENDING",
+        1
+      ]
+    ],
+    [
+      [
+        "Retail",
+        410
+      ],
+      [
+        "VIP",
+        240
+      ]
+    ],
+    [
+      [
+        "Checking",
+        410
+      ],
+      [
+        "Investment",
+        240
+      ]
+    ],
+    [
+      [
+        "2026-01-01",
+        1600
+      ],
+      [
+        "2026-01-02",
+        2040
+      ],
+      [
+        "2026-01-03",
+        2400
+      ]
+    ],
+    [
+      [
+        2400
+      ]
+    ],
+    [
+      [
+        "TX001",
+        110,
+        125.0
+      ],
+      [
+        "TX002",
+        240,
+        250.0
+      ],
+      [
+        "TX005",
+        300,
+        300.0
+      ]
+    ],
+    [
+      [
+        "2026-01-02",
+        "USD",
+        112
+      ],
+      [
+        "2026-01-03",
+        "USD",
+        542
+      ]
+    ],
+    [
+      [
+        5,
+        1,
+        20.0
+      ]
+    ]
+  ],
+  "notes": "Synthetic dataset; Decimal cross-check on sample values only."
+}

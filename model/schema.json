@@ -1,0 +1,2173 @@
+{
+  "tables": [
+    {
+      "id": "t-dim-date",
+      "name": "dim_date",
+      "fields": [
+        {
+          "id": "f-dd-key",
+          "name": "date_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-full",
+          "name": "full_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": true
+        },
+        {
+          "id": "f-dd-dow",
+          "name": "day_of_week",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-month",
+          "name": "month_name",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-qtr",
+          "name": "quarter",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-year",
+          "name": "year",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-bday",
+          "name": "is_business_day",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dd-mend",
+          "name": "is_month_end",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-time",
+      "name": "dim_time",
+      "fields": [
+        {
+          "id": "f-dt-key",
+          "name": "time_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dt-time",
+          "name": "time_24hr",
+          "type": "TIME",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dt-hr",
+          "name": "hour_24",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dt-min",
+          "name": "minute",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dt-period",
+          "name": "time_period",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dt-bhr",
+          "name": "business_hour_flag",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-customer",
+      "name": "dim_customer",
+      "fields": [
+        {
+          "id": "f-dc-key",
+          "name": "customer_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-id",
+          "name": "customer_id",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-name",
+          "name": "customer_name",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-country",
+          "name": "country_code",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-seg",
+          "name": "customer_segment",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-kyc",
+          "name": "kyc_status",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-ltv",
+          "name": "lifetime_value",
+          "type": "DECIMAL(15,2)",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-eff",
+          "name": "effective_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-end",
+          "name": "end_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-dc-curr",
+          "name": "is_current",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-account",
+      "name": "dim_account",
+      "fields": [
+        {
+          "id": "f-dac-key",
+          "name": "account_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dac-id",
+          "name": "account_id",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dac-cust",
+          "name": "customer_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-customer",
+            "fieldId": "f-dc-key"
+          }
+        },
+        {
+          "id": "f-dac-atype",
+          "name": "account_type_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-acctype",
+            "fieldId": "f-dat-key"
+          }
+        },
+        {
+          "id": "f-dac-status",
+          "name": "account_status",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dac-open",
+          "name": "open_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dac-close",
+          "name": "close_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-dac-eff",
+          "name": "effective_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dac-end",
+          "name": "end_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-dac-curr",
+          "name": "is_current",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-acctype",
+      "name": "dim_account_type",
+      "fields": [
+        {
+          "id": "f-dat-key",
+          "name": "account_type_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dat-code",
+          "name": "account_type_code",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": true
+        },
+        {
+          "id": "f-dat-name",
+          "name": "account_type_name",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dat-cat",
+          "name": "account_category",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dat-int",
+          "name": "is_interest_bearing",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-currency",
+      "name": "dim_currency",
+      "fields": [
+        {
+          "id": "f-dcu-key",
+          "name": "currency_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dcu-code",
+          "name": "currency_code",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": true
+        },
+        {
+          "id": "f-dcu-name",
+          "name": "currency_name",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dcu-country",
+          "name": "country_code",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dcu-major",
+          "name": "is_major_currency",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-txtype",
+      "name": "dim_transaction_type",
+      "fields": [
+        {
+          "id": "f-dtt-key",
+          "name": "transaction_type_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dtt-code",
+          "name": "transaction_type_code",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": true
+        },
+        {
+          "id": "f-dtt-name",
+          "name": "transaction_type_name",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dtt-cat",
+          "name": "transaction_category",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dtt-bal",
+          "name": "affects_balance",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-txstatus",
+      "name": "dim_transaction_status",
+      "fields": [
+        {
+          "id": "f-dts-key",
+          "name": "transaction_status_dim_key",
+          "type": "INT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dts-code",
+          "name": "status_code",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": true
+        },
+        {
+          "id": "f-dts-name",
+          "name": "status_name",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dts-comp",
+          "name": "is_completed",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-dts-rev",
+          "name": "include_in_revenue",
+          "type": "BOOLEAN",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-dim-exrate",
+      "name": "dim_exchange_rate",
+      "fields": [
+        {
+          "id": "f-der-key",
+          "name": "exchange_rate_dim_key",
+          "type": "BIGINT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-der-from",
+          "name": "from_currency_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-currency",
+            "fieldId": "f-dcu-key"
+          }
+        },
+        {
+          "id": "f-der-to",
+          "name": "to_currency_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-currency",
+            "fieldId": "f-dcu-key"
+          }
+        },
+        {
+          "id": "f-der-date",
+          "name": "rate_date",
+          "type": "DATE",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-der-rate",
+          "name": "exchange_rate",
+          "type": "DECIMAL(10,6)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-der-src",
+          "name": "rate_source",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-fact-tx",
+      "name": "fact_transaction",
+      "fields": [
+        {
+          "id": "f-ft-key",
+          "name": "transaction_dim_key",
+          "type": "BIGINT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-ft-acc",
+          "name": "account_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-account",
+            "fieldId": "f-dac-key"
+          }
+        },
+        {
+          "id": "f-ft-cpacc",
+          "name": "counterparty_account_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-account",
+            "fieldId": "f-dac-key"
+          }
+        },
+        {
+          "id": "f-ft-cust",
+          "name": "customer_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-customer",
+            "fieldId": "f-dc-key"
+          }
+        },
+        {
+          "id": "f-ft-tdate",
+          "name": "transaction_date_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-date",
+            "fieldId": "f-dd-key"
+          }
+        },
+        {
+          "id": "f-ft-time",
+          "name": "transaction_time_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-time",
+            "fieldId": "f-dt-key"
+          }
+        },
+        {
+          "id": "f-ft-sdate",
+          "name": "settlement_date_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-date",
+            "fieldId": "f-dd-key"
+          }
+        },
+        {
+          "id": "f-ft-ttype",
+          "name": "transaction_type_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-txtype",
+            "fieldId": "f-dtt-key"
+          }
+        },
+        {
+          "id": "f-ft-tstat",
+          "name": "transaction_status_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-txstatus",
+            "fieldId": "f-dts-key"
+          }
+        },
+        {
+          "id": "f-ft-ocur",
+          "name": "original_currency_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-currency",
+            "fieldId": "f-dcu-key"
+          }
+        },
+        {
+          "id": "f-ft-scur",
+          "name": "settlement_currency_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-currency",
+            "fieldId": "f-dcu-key"
+          }
+        },
+        {
+          "id": "f-ft-oamt",
+          "name": "original_amount",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-ft-uamt",
+          "name": "usd_amount",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-ft-samt",
+          "name": "settlement_amount",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-ft-rate",
+          "name": "exchange_rate_to_usd",
+          "type": "DECIMAL(10,6)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-ft-srate",
+          "name": "settlement_exchange_rate",
+          "type": "DECIMAL(10,6)",
+          "isPrimary": false,
+          "isNullable": true,
+          "isUnique": false
+        },
+        {
+          "id": "f-ft-txid",
+          "name": "transaction_id",
+          "type": "VARCHAR",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    },
+    {
+      "id": "t-fact-bal",
+      "name": "fact_account_balance_daily",
+      "fields": [
+        {
+          "id": "f-fb-key",
+          "name": "account_balance_dim_key",
+          "type": "BIGINT",
+          "isPrimary": true,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fb-acc",
+          "name": "account_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-account",
+            "fieldId": "f-dac-key"
+          }
+        },
+        {
+          "id": "f-fb-cust",
+          "name": "customer_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-customer",
+            "fieldId": "f-dc-key"
+          }
+        },
+        {
+          "id": "f-fb-date",
+          "name": "date_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-date",
+            "fieldId": "f-dd-key"
+          }
+        },
+        {
+          "id": "f-fb-cur",
+          "name": "currency_dim_key",
+          "type": "INT",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false,
+          "foreignKey": {
+            "tableId": "t-dim-currency",
+            "fieldId": "f-dcu-key"
+          }
+        },
+        {
+          "id": "f-fb-bal",
+          "name": "balance_amount",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fb-busd",
+          "name": "balance_usd_amount",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fb-avg",
+          "name": "average_daily_balance",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fb-min",
+          "name": "minimum_balance",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fb-max",
+          "name": "maximum_balance",
+          "type": "DECIMAL(18,4)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        },
+        {
+          "id": "f-fb-rate",
+          "name": "exchange_rate_to_usd",
+          "type": "DECIMAL(10,6)",
+          "isPrimary": false,
+          "isNullable": false,
+          "isUnique": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "account_customer",
+      "sourceTableId": "t-dim-account",
+      "sourceFieldId": "f-dac-cust",
+      "targetTableId": "t-dim-customer",
+      "targetFieldId": "f-dc-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r2",
+      "name": "account_type",
+      "sourceTableId": "t-dim-account",
+      "sourceFieldId": "f-dac-atype",
+      "targetTableId": "t-dim-acctype",
+      "targetFieldId": "f-dat-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r3",
+      "name": "exrate_from_currency",
+      "sourceTableId": "t-dim-exrate",
+      "sourceFieldId": "f-der-from",
+      "targetTableId": "t-dim-currency",
+      "targetFieldId": "f-dcu-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r4",
+      "name": "exrate_to_currency",
+      "sourceTableId": "t-dim-exrate",
+      "sourceFieldId": "f-der-to",
+      "targetTableId": "t-dim-currency",
+      "targetFieldId": "f-dcu-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r5",
+      "name": "tx_account",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-acc",
+      "targetTableId": "t-dim-account",
+      "targetFieldId": "f-dac-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r6",
+      "name": "tx_counterparty",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-cpacc",
+      "targetTableId": "t-dim-account",
+      "targetFieldId": "f-dac-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r7",
+      "name": "tx_customer",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-cust",
+      "targetTableId": "t-dim-customer",
+      "targetFieldId": "f-dc-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r8",
+      "name": "tx_date",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-tdate",
+      "targetTableId": "t-dim-date",
+      "targetFieldId": "f-dd-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r9",
+      "name": "tx_time",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-time",
+      "targetTableId": "t-dim-time",
+      "targetFieldId": "f-dt-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r10",
+      "name": "tx_settlement_date",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-sdate",
+      "targetTableId": "t-dim-date",
+      "targetFieldId": "f-dd-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r11",
+      "name": "tx_type",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-ttype",
+      "targetTableId": "t-dim-txtype",
+      "targetFieldId": "f-dtt-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r12",
+      "name": "tx_status",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-tstat",
+      "targetTableId": "t-dim-txstatus",
+      "targetFieldId": "f-dts-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r13",
+      "name": "tx_orig_currency",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-ocur",
+      "targetTableId": "t-dim-currency",
+      "targetFieldId": "f-dcu-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r14",
+      "name": "tx_settle_currency",
+      "sourceTableId": "t-fact-tx",
+      "sourceFieldId": "f-ft-scur",
+      "targetTableId": "t-dim-currency",
+      "targetFieldId": "f-dcu-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r15",
+      "name": "bal_account",
+      "sourceTableId": "t-fact-bal",
+      "sourceFieldId": "f-fb-acc",
+      "targetTableId": "t-dim-account",
+      "targetFieldId": "f-dac-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r16",
+      "name": "bal_customer",
+      "sourceTableId": "t-fact-bal",
+      "sourceFieldId": "f-fb-cust",
+      "targetTableId": "t-dim-customer",
+      "targetFieldId": "f-dc-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r17",
+      "name": "bal_date",
+      "sourceTableId": "t-fact-bal",
+      "sourceFieldId": "f-fb-date",
+      "targetTableId": "t-dim-date",
+      "targetFieldId": "f-dd-key",
+      "type": "many-to-one"
+    },
+    {
+      "id": "r18",
+      "name": "bal_currency",
+      "sourceTableId": "t-fact-bal",
+      "sourceFieldId": "f-fb-cur",
+      "targetTableId": "t-dim-currency",
+      "targetFieldId": "f-dcu-key",
+      "type": "many-to-one"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t-dim-date",
+      "type": "tableNode",
+      "position": {
+        "x": -300,
+        "y": 360
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-date",
+          "name": "dim_date",
+          "fields": [
+            {
+              "id": "f-dd-key",
+              "name": "date_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-full",
+              "name": "full_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": true
+            },
+            {
+              "id": "f-dd-dow",
+              "name": "day_of_week",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-month",
+              "name": "month_name",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-qtr",
+              "name": "quarter",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-year",
+              "name": "year",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-bday",
+              "name": "is_business_day",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dd-mend",
+              "name": "is_month_end",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 356,
+      "selected": false,
+      "positionAbsolute": {
+        "x": -300,
+        "y": 360
+      },
+      "dragging": false
+    },
+    {
+      "id": "t-dim-time",
+      "type": "tableNode",
+      "position": {
+        "x": 380,
+        "y": 364
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-time",
+          "name": "dim_time",
+          "fields": [
+            {
+              "id": "f-dt-key",
+              "name": "time_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dt-time",
+              "name": "time_24hr",
+              "type": "TIME",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dt-hr",
+              "name": "hour_24",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dt-min",
+              "name": "minute",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dt-period",
+              "name": "time_period",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dt-bhr",
+              "name": "business_hour_flag",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 285
+    },
+    {
+      "id": "t-dim-customer",
+      "type": "tableNode",
+      "position": {
+        "x": 760,
+        "y": 1452
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-customer",
+          "name": "dim_customer",
+          "fields": [
+            {
+              "id": "f-dc-key",
+              "name": "customer_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-id",
+              "name": "customer_id",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-name",
+              "name": "customer_name",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-country",
+              "name": "country_code",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-seg",
+              "name": "customer_segment",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-kyc",
+              "name": "kyc_status",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-ltv",
+              "name": "lifetime_value",
+              "type": "DECIMAL(15,2)",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-eff",
+              "name": "effective_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-end",
+              "name": "end_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-dc-curr",
+              "name": "is_current",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 427
+    },
+    {
+      "id": "t-dim-account",
+      "type": "tableNode",
+      "position": {
+        "x": -420,
+        "y": 1820
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-account",
+          "name": "dim_account",
+          "fields": [
+            {
+              "id": "f-dac-key",
+              "name": "account_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dac-id",
+              "name": "account_id",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dac-cust",
+              "name": "customer_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-customer",
+                "fieldId": "f-dc-key"
+              }
+            },
+            {
+              "id": "f-dac-atype",
+              "name": "account_type_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-acctype",
+                "fieldId": "f-dat-key"
+              }
+            },
+            {
+              "id": "f-dac-status",
+              "name": "account_status",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dac-open",
+              "name": "open_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dac-close",
+              "name": "close_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-dac-eff",
+              "name": "effective_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dac-end",
+              "name": "end_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-dac-curr",
+              "name": "is_current",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 427,
+      "selected": false,
+      "positionAbsolute": {
+        "x": -420,
+        "y": 1820
+      },
+      "dragging": false
+    },
+    {
+      "id": "t-dim-acctype",
+      "type": "tableNode",
+      "position": {
+        "x": 420,
+        "y": 2020
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-acctype",
+          "name": "dim_account_type",
+          "fields": [
+            {
+              "id": "f-dat-key",
+              "name": "account_type_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dat-code",
+              "name": "account_type_code",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": true
+            },
+            {
+              "id": "f-dat-name",
+              "name": "account_type_name",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dat-cat",
+              "name": "account_category",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dat-int",
+              "name": "is_interest_bearing",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 250,
+      "selected": false,
+      "positionAbsolute": {
+        "x": 420,
+        "y": 2020
+      },
+      "dragging": false
+    },
+    {
+      "id": "t-dim-currency",
+      "type": "tableNode",
+      "position": {
+        "x": 380,
+        "y": 910
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-currency",
+          "name": "dim_currency",
+          "fields": [
+            {
+              "id": "f-dcu-key",
+              "name": "currency_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dcu-code",
+              "name": "currency_code",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": true
+            },
+            {
+              "id": "f-dcu-name",
+              "name": "currency_name",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dcu-country",
+              "name": "country_code",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dcu-major",
+              "name": "is_major_currency",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 250
+    },
+    {
+      "id": "t-dim-txtype",
+      "type": "tableNode",
+      "position": {
+        "x": 380,
+        "y": 1392
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-txtype",
+          "name": "dim_transaction_type",
+          "fields": [
+            {
+              "id": "f-dtt-key",
+              "name": "transaction_type_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dtt-code",
+              "name": "transaction_type_code",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": true
+            },
+            {
+              "id": "f-dtt-name",
+              "name": "transaction_type_name",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dtt-cat",
+              "name": "transaction_category",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dtt-bal",
+              "name": "affects_balance",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 250
+    },
+    {
+      "id": "t-dim-txstatus",
+      "type": "tableNode",
+      "position": {
+        "x": 380,
+        "y": 1672
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-txstatus",
+          "name": "dim_transaction_status",
+          "fields": [
+            {
+              "id": "f-dts-key",
+              "name": "transaction_status_dim_key",
+              "type": "INT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dts-code",
+              "name": "status_code",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": true
+            },
+            {
+              "id": "f-dts-name",
+              "name": "status_name",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dts-comp",
+              "name": "is_completed",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-dts-rev",
+              "name": "include_in_revenue",
+              "type": "BOOLEAN",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 250
+    },
+    {
+      "id": "t-dim-exrate",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 916
+      },
+      "data": {
+        "table": {
+          "id": "t-dim-exrate",
+          "name": "dim_exchange_rate",
+          "fields": [
+            {
+              "id": "f-der-key",
+              "name": "exchange_rate_dim_key",
+              "type": "BIGINT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-der-from",
+              "name": "from_currency_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-currency",
+                "fieldId": "f-dcu-key"
+              }
+            },
+            {
+              "id": "f-der-to",
+              "name": "to_currency_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-currency",
+                "fieldId": "f-dcu-key"
+              }
+            },
+            {
+              "id": "f-der-date",
+              "name": "rate_date",
+              "type": "DATE",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-der-rate",
+              "name": "exchange_rate",
+              "type": "DECIMAL(10,6)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-der-src",
+              "name": "rate_source",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 260,
+      "height": 285
+    },
+    {
+      "id": "t-fact-tx",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 1224
+      },
+      "data": {
+        "table": {
+          "id": "t-fact-tx",
+          "name": "fact_transaction",
+          "fields": [
+            {
+              "id": "f-ft-key",
+              "name": "transaction_dim_key",
+              "type": "BIGINT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-ft-acc",
+              "name": "account_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-account",
+                "fieldId": "f-dac-key"
+              }
+            },
+            {
+              "id": "f-ft-cpacc",
+              "name": "counterparty_account_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-account",
+                "fieldId": "f-dac-key"
+              }
+            },
+            {
+              "id": "f-ft-cust",
+              "name": "customer_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-customer",
+                "fieldId": "f-dc-key"
+              }
+            },
+            {
+              "id": "f-ft-tdate",
+              "name": "transaction_date_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-date",
+                "fieldId": "f-dd-key"
+              }
+            },
+            {
+              "id": "f-ft-time",
+              "name": "transaction_time_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-time",
+                "fieldId": "f-dt-key"
+              }
+            },
+            {
+              "id": "f-ft-sdate",
+              "name": "settlement_date_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-date",
+                "fieldId": "f-dd-key"
+              }
+            },
+            {
+              "id": "f-ft-ttype",
+              "name": "transaction_type_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-txtype",
+                "fieldId": "f-dtt-key"
+              }
+            },
+            {
+              "id": "f-ft-tstat",
+              "name": "transaction_status_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-txstatus",
+                "fieldId": "f-dts-key"
+              }
+            },
+            {
+              "id": "f-ft-ocur",
+              "name": "original_currency_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-currency",
+                "fieldId": "f-dcu-key"
+              }
+            },
+            {
+              "id": "f-ft-scur",
+              "name": "settlement_currency_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-currency",
+                "fieldId": "f-dcu-key"
+              }
+            },
+            {
+              "id": "f-ft-oamt",
+              "name": "original_amount",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-ft-uamt",
+              "name": "usd_amount",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-ft-samt",
+              "name": "settlement_amount",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-ft-rate",
+              "name": "exchange_rate_to_usd",
+              "type": "DECIMAL(10,6)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-ft-srate",
+              "name": "settlement_exchange_rate",
+              "type": "DECIMAL(10,6)",
+              "isPrimary": false,
+              "isNullable": true,
+              "isUnique": false
+            },
+            {
+              "id": "f-ft-txid",
+              "name": "transaction_id",
+              "type": "VARCHAR",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 267,
+      "height": 674
+    },
+    {
+      "id": "t-fact-bal",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 468
+      },
+      "data": {
+        "table": {
+          "id": "t-fact-bal",
+          "name": "fact_account_balance_daily",
+          "fields": [
+            {
+              "id": "f-fb-key",
+              "name": "account_balance_dim_key",
+              "type": "BIGINT",
+              "isPrimary": true,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fb-acc",
+              "name": "account_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-account",
+                "fieldId": "f-dac-key"
+              }
+            },
+            {
+              "id": "f-fb-cust",
+              "name": "customer_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-customer",
+                "fieldId": "f-dc-key"
+              }
+            },
+            {
+              "id": "f-fb-date",
+              "name": "date_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-date",
+                "fieldId": "f-dd-key"
+              }
+            },
+            {
+              "id": "f-fb-cur",
+              "name": "currency_dim_key",
+              "type": "INT",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false,
+              "foreignKey": {
+                "tableId": "t-dim-currency",
+                "fieldId": "f-dcu-key"
+              }
+            },
+            {
+              "id": "f-fb-bal",
+              "name": "balance_amount",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fb-busd",
+              "name": "balance_usd_amount",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fb-avg",
+              "name": "average_daily_balance",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fb-min",
+              "name": "minimum_balance",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fb-max",
+              "name": "maximum_balance",
+              "type": "DECIMAL(18,4)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            },
+            {
+              "id": "f-fb-rate",
+              "name": "exchange_rate_to_usd",
+              "type": "DECIMAL(10,6)",
+              "isPrimary": false,
+              "isNullable": false,
+              "isUnique": false
+            }
+          ]
+        }
+      },
+      "width": 276,
+      "height": 462
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-r1",
+      "source": "t-dim-account",
+      "target": "t-dim-customer",
+      "sourceHandle": "f-dac-cust-source",
+      "targetHandle": "f-dc-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r2",
+      "source": "t-dim-account",
+      "target": "t-dim-acctype",
+      "sourceHandle": "f-dac-atype-source",
+      "targetHandle": "f-dat-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r3",
+      "source": "t-dim-exrate",
+      "target": "t-dim-currency",
+      "sourceHandle": "f-der-from-source",
+      "targetHandle": "f-dcu-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r4",
+      "source": "t-dim-exrate",
+      "target": "t-dim-currency",
+      "sourceHandle": "f-der-to-source",
+      "targetHandle": "f-dcu-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r5",
+      "source": "t-fact-tx",
+      "target": "t-dim-account",
+      "sourceHandle": "f-ft-acc-source",
+      "targetHandle": "f-dac-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r7",
+      "source": "t-fact-tx",
+      "target": "t-dim-customer",
+      "sourceHandle": "f-ft-cust-source",
+      "targetHandle": "f-dc-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r8",
+      "source": "t-fact-tx",
+      "target": "t-dim-date",
+      "sourceHandle": "f-ft-tdate-source",
+      "targetHandle": "f-dd-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r9",
+      "source": "t-fact-tx",
+      "target": "t-dim-time",
+      "sourceHandle": "f-ft-time-source",
+      "targetHandle": "f-dt-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r11",
+      "source": "t-fact-tx",
+      "target": "t-dim-txtype",
+      "sourceHandle": "f-ft-ttype-source",
+      "targetHandle": "f-dtt-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r12",
+      "source": "t-fact-tx",
+      "target": "t-dim-txstatus",
+      "sourceHandle": "f-ft-tstat-source",
+      "targetHandle": "f-dts-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r13",
+      "source": "t-fact-tx",
+      "target": "t-dim-currency",
+      "sourceHandle": "f-ft-ocur-source",
+      "targetHandle": "f-dcu-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r15",
+      "source": "t-fact-bal",
+      "target": "t-dim-account",
+      "sourceHandle": "f-fb-acc-source",
+      "targetHandle": "f-dac-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r16",
+      "source": "t-fact-bal",
+      "target": "t-dim-customer",
+      "sourceHandle": "f-fb-cust-source",
+      "targetHandle": "f-dc-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r17",
+      "source": "t-fact-bal",
+      "target": "t-dim-date",
+      "sourceHandle": "f-fb-date-source",
+      "targetHandle": "f-dd-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    },
+    {
+      "id": "edge-r18",
+      "source": "t-fact-bal",
+      "target": "t-dim-currency",
+      "sourceHandle": "f-fb-cur-source",
+      "targetHandle": "f-dcu-key-target",
+      "type": "relationship",
+      "data": {
+        "showCardinality": true
+      }
+    }
+  ],
+  "timestamp": 1797265254181,
+  "version": "1.0"
+}
